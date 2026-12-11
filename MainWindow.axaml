@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="960" MinWidth="560" MinHeight="900" FontSize="20">
+        Width="640" Height="880" MinWidth="560" MinHeight="820" FontSize="20">
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
     <ListBox x:Name="TimesList" Height="260" FontSize="22"/>
