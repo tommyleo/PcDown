@@ -33,6 +33,8 @@
         <Button x:Name="MinusBtn" Content="-1h" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
       </StackPanel>
     </Grid>
+    <TextBlock x:Name="ClockText" FontSize="56" FontWeight="Bold" Foreground="LimeGreen"
+               HorizontalAlignment="Center" Text="--:--:--"/>
     <TextBlock x:Name="ErrorText" Foreground="Red"/>
   </StackPanel>
 </Window>

@@ -22,6 +22,9 @@ public partial class MainWindow : Window
         StartBtn.Click += (_, _) => Start();
         StopBtn.Click += (_, _) => Stop();
         _timer.Tick += (_, _) => Tick();
+        var clock = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        clock.Tick += (_, _) => ClockText.Text = DateTime.Now.ToString("HH:mm:ss");
+        ClockText.Text = DateTime.Now.ToString("HH:mm:ss"); clock.Start();
         PlusBtn.Click += (_, _) => Shift(TimeSpan.FromHours(1));
         PlusMinBtn.Click += (_, _) => Shift(TimeSpan.FromMinutes(1));
         MinusMinBtn.Click += (_, _) => Shift(TimeSpan.FromMinutes(-1));
