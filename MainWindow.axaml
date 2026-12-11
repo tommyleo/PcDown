@@ -21,10 +21,14 @@
     <TextBlock x:Name="TargetLabel" Text="Nessuno spegnimento attivo" HorizontalAlignment="Center"/>
     <TextBlock x:Name="TargetText" FontSize="72" FontWeight="Bold" Foreground="DeepSkyBlue"
                HorizontalAlignment="Center" Text="--:--"/>
-    <Grid ColumnDefinitions="*,Auto">
-      <TextBlock x:Name="CountdownText" Grid.ColumnSpan="2" FontSize="56" FontWeight="Bold" Foreground="Gold"
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <TextBlock x:Name="CountdownText" Grid.ColumnSpan="3" FontSize="56" FontWeight="Bold" Foreground="Gold"
                  Text="--:--:--" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-      <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+      <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
+        <Button x:Name="PlusMinBtn" Content="+1m" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
+        <Button x:Name="MinusMinBtn" Content="-1m" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center">
         <Button x:Name="PlusBtn" Content="+1h" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
         <Button x:Name="MinusBtn" Content="-1h" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
       </StackPanel>

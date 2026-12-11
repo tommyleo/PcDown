@@ -21,8 +21,10 @@ public partial class MainWindow : Window
         StartBtn.Click += (_, _) => Start();
         StopBtn.Click += (_, _) => Stop();
         _timer.Tick += (_, _) => Tick();
-        PlusBtn.Click += (_, _) => Shift(1);
-        MinusBtn.Click += (_, _) => Shift(-1);
+        PlusBtn.Click += (_, _) => Shift(TimeSpan.FromHours(1));
+        PlusMinBtn.Click += (_, _) => Shift(TimeSpan.FromMinutes(1));
+        MinusMinBtn.Click += (_, _) => Shift(TimeSpan.FromMinutes(-1));
+        MinusBtn.Click += (_, _) => Shift(TimeSpan.FromHours(-1));
     }
 
     void RefreshList() => TimesList.ItemsSource = _s.Times.OrderBy(t => t).ToList();
@@ -47,7 +49,7 @@ public partial class MainWindow : Window
         if (target <= DateTime.Now) target = target.AddDays(1);
         _target = target; _warned = false;
         ShowTarget();
-        StartBtn.IsEnabled = false; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = true;
+        StartBtn.IsEnabled = false; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = true;
         _timer.Start(); Tick();
     }
 
@@ -57,10 +59,10 @@ public partial class MainWindow : Window
         TargetText.Text = $"{_target:HH:mm}";
     }
 
-    void Shift(int hours)
+    void Shift(TimeSpan delta)
     {
         if (_target is null) return;
-        var t = _target.Value.AddHours(hours);
+        var t = _target.Value + delta;
         if (t <= DateTime.Now.AddMinutes(1)) { ErrorText.Text = "Orario troppo vicino"; return; }
         ErrorText.Text = ""; _target = t;
         _warned = t - DateTime.Now <= TimeSpan.FromMinutes(_s.WarningMinutes) && _warned;
@@ -71,7 +73,7 @@ public partial class MainWindow : Window
     {
         _timer.Stop(); _target = null;
         TargetText.Text = "--:--"; TargetLabel.Text = "Nessuno spegnimento attivo"; CountdownText.Text = "--:--:--";
-        StartBtn.IsEnabled = true; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = false;
+        StartBtn.IsEnabled = true; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = false;
     }
 
     void Tick()
