@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using Avalonia.Media;
 namespace PcDown;
 public partial class MainWindow : Window
 {
@@ -88,16 +89,18 @@ public partial class MainWindow : Window
 
     void ShowWarning()
     {
-        var w = new Window { Title = "Avviso spegnimento", Width = 480, Height = 200, FontSize = 20, Topmost = true,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner };
-        var ok = new Button { Content = "OK", HorizontalAlignment = HorizontalAlignment.Center };
-        var cancel = new Button { Content = "Annulla spegnimento", HorizontalAlignment = HorizontalAlignment.Center };
+        var w = new Window { Title = "Avviso spegnimento", WindowState = WindowState.FullScreen, Topmost = true,
+            SystemDecorations = SystemDecorations.None, Background = new SolidColorBrush(Color.Parse("#E6101820")), FontSize = 28 };
+        var ok = new Button { Content = "OK, ho capito", Padding = new(30, 14) };
+        var cancel = new Button { Content = "Annulla spegnimento", Padding = new(30, 14) };
         ok.Click += (_, _) => w.Close();
         cancel.Click += (_, _) => { Stop(); w.Close(); };
-        w.Content = new StackPanel { Margin = new(16), Spacing = 10, Children = {
-            new TextBlock { Text = $"Il PC si spegnerà alle {_target:HH:mm} (tra circa {_s.WarningMinutes} minuti).", TextWrapping = Avalonia.Media.TextWrapping.Wrap },
-            new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Center, Children = { ok, cancel } } } };
-        Activate();
-        w.Show(this);
+        w.Content = new StackPanel { Spacing = 30, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Children = {
+            new TextBlock { Text = "🔔 Spegnimento imminente", FontSize = 56, FontWeight = FontWeight.Bold, Foreground = Brushes.Gold, HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = $"Il PC si spegnerà alle {_target:HH:mm}", FontSize = 72, FontWeight = FontWeight.Bold, Foreground = Brushes.DeepSkyBlue, HorizontalAlignment = HorizontalAlignment.Center },
+            new TextBlock { Text = $"tra circa {_s.WarningMinutes} minuti. Salva il tuo lavoro.", Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center },
+            new StackPanel { Orientation = Orientation.Horizontal, Spacing = 20, HorizontalAlignment = HorizontalAlignment.Center, Children = { ok, cancel } } } };
+        Bell.Play();
+        w.ShowDialog(this);
     }
 }

@@ -23,7 +23,7 @@
 | 🎯 **Selezione rapida** | Scegli l'orario e premi *Attiva spegnimento* |
 | ⏳ **Countdown live** | Orario di spegnimento in grande 🔵 e tempo mancante HH:MM:SS 🟡 |
 | ➕ **Regolazione al volo** | Pulsanti **±1m** e **±1h** per spostare lo spegnimento |
-| 🔔 **Avviso preventivo** | Notifica X minuti prima (default 10, configurabile) con possibilità di annullare |
+| 🔔 **Avviso preventivo** | Avviso a schermo intero con suono di campanella X minuti prima (default 10, configurabile), con possibilità di annullare |
 | 🌙 **Dopo mezzanotte** | Se l'orario è già passato, lo spegnimento viene programmato per il giorno dopo |
 | 💻 **Cross‑platform** | Windows (`shutdown /s`) e Linux (`systemctl poweroff`) |
 
