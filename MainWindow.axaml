@@ -3,6 +3,12 @@
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
         Width="640" Height="880" MinWidth="560" MinHeight="820" FontSize="20">
   <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
     <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Foreground" Value="Black"/>
     </Style>
