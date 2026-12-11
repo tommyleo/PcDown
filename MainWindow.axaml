@@ -2,9 +2,22 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
         Width="640" Height="880" MinWidth="560" MinHeight="820" FontSize="20">
+  <Window.Resources>
+    <SolidColorBrush x:Key="ButtonBackground" Color="#1E88E5"/>
+    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#42A5F5"/>
+    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#1565C0"/>
+    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#3A5470"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="White"/>
+    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+    <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#3D6FA3"/>
+    <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#1E88E5"/>
+    <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#42A5F5"/>
+    <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed" Color="#1565C0"/>
+  </Window.Resources>
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
-    <ListBox x:Name="TimesList" Height="260" FontSize="22"/>
+    <ListBox x:Name="TimesList" Height="260" Background="#2B4F78" FontSize="22"/>
     <StackPanel Orientation="Horizontal" Spacing="10">
       <TextBox x:Name="NewTime" Width="130" Watermark="HH:MM"/>
       <Button x:Name="AddBtn" Content="Aggiungi" Padding="16,8"/>
