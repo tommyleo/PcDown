@@ -14,6 +14,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        TimesList.SelectionChanged += (_, _) =>
+        {
+            if (TimesList.SelectedItem is string t && t != _s.LastSelected) { _s.LastSelected = t; _s.Save(); }
+            UpdateStartBtn();
+        };
         RefreshList();
         WarnMin.Value = _s.WarningMinutes;
         WarnMin.ValueChanged += (_, _) => { _s.WarningMinutes = (int)(WarnMin.Value ?? 10); _s.Save(); };
@@ -31,7 +36,14 @@ public partial class MainWindow : Window
         MinusBtn.Click += (_, _) => Shift(TimeSpan.FromHours(-1));
     }
 
-    void RefreshList() => TimesList.ItemsSource = _s.Times.OrderBy(t => t).ToList();
+    void RefreshList()
+    {
+        TimesList.ItemsSource = _s.Times.OrderBy(t => t).ToList();
+        TimesList.SelectedItem = _s.LastSelected is { } l && _s.Times.Contains(l) ? l : null;
+        UpdateStartBtn();
+    }
+
+    void UpdateStartBtn() => StartBtn.IsEnabled = _target is null && TimesList.SelectedItem is string;
 
     void AddTime()
     {
@@ -77,7 +89,7 @@ public partial class MainWindow : Window
     {
         _timer.Stop(); _target = null;
         TargetText.Text = "--:--"; TargetLabel.Text = "Nessuno spegnimento attivo"; CountdownText.Text = "--:--:--";
-        StartBtn.IsEnabled = true; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = false;
+        UpdateStartBtn(); StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = false;
     }
 
     void Tick()

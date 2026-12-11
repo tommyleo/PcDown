@@ -3,6 +3,7 @@ namespace PcDown;
 public class Settings
 {
     public List<string> Times { get; set; } = new() { "22:00", "23:00", "00:00" };
+    public string? LastSelected { get; set; }
     public int WarningMinutes { get; set; } = 10;
 
     static string FilePath => Path.Combine(
