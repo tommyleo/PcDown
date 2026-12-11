@@ -2,6 +2,20 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
         Width="640" Height="880" MinWidth="560" MinHeight="820" FontSize="20">
+  <Window.Styles>
+    <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="#202020"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected">
+      <Setter Property="Foreground" Value="Black"/>
+    </Style>
+  </Window.Styles>
   <Window.Resources>
     <SolidColorBrush x:Key="ButtonBackground" Color="#1E88E5"/>
     <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#42A5F5"/>
