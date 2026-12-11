@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="820" MinWidth="560" MinHeight="760" FontSize="20">
+        Width="640" Height="960" MinWidth="560" MinHeight="900" FontSize="20">
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
     <ListBox x:Name="TimesList" Height="260" FontSize="22"/>
@@ -18,6 +18,8 @@
       <Button x:Name="StartBtn" Content="Attiva spegnimento" Padding="16,8"/>
       <Button x:Name="StopBtn" Content="Annulla" IsEnabled="False" Padding="16,8"/>
     </StackPanel>
+    <TextBlock x:Name="ClockText" FontSize="56" FontWeight="Bold" Foreground="LimeGreen"
+               HorizontalAlignment="Center" Text="--:--:--"/>
     <TextBlock x:Name="TargetLabel" Text="Nessuno spegnimento attivo" HorizontalAlignment="Center"/>
     <TextBlock x:Name="TargetText" FontSize="72" FontWeight="Bold" Foreground="DeepSkyBlue"
                HorizontalAlignment="Center" Text="--:--"/>
@@ -33,8 +35,6 @@
         <Button x:Name="MinusBtn" Content="-1h" IsEnabled="False" Width="80" HorizontalContentAlignment="Center" Padding="0,4"/>
       </StackPanel>
     </Grid>
-    <TextBlock x:Name="ClockText" FontSize="56" FontWeight="Bold" Foreground="LimeGreen"
-               HorizontalAlignment="Center" Text="--:--:--"/>
     <TextBlock x:Name="ErrorText" Foreground="Red"/>
   </StackPanel>
 </Window>
