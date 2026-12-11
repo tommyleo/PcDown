@@ -1,0 +1,101 @@
+using System.Globalization;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Threading;
+namespace PcDown;
+public partial class MainWindow : Window
+{
+    readonly Settings _s = Settings.Load();
+    readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
+    DateTime? _target;
+    bool _warned;
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        RefreshList();
+        WarnMin.Value = _s.WarningMinutes;
+        WarnMin.ValueChanged += (_, _) => { _s.WarningMinutes = (int)(WarnMin.Value ?? 10); _s.Save(); };
+        AddBtn.Click += (_, _) => AddTime();
+        RemoveBtn.Click += (_, _) => { if (TimesList.SelectedItem is string t) { _s.Times.Remove(t); _s.Save(); RefreshList(); } };
+        StartBtn.Click += (_, _) => Start();
+        StopBtn.Click += (_, _) => Stop();
+        _timer.Tick += (_, _) => Tick();
+        PlusBtn.Click += (_, _) => Shift(1);
+        MinusBtn.Click += (_, _) => Shift(-1);
+    }
+
+    void RefreshList() => TimesList.ItemsSource = _s.Times.OrderBy(t => t).ToList();
+
+    void AddTime()
+    {
+        ErrorText.Text = "";
+        if (!TimeOnly.TryParseExact(NewTime.Text?.Trim(), "H:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t))
+        { ErrorText.Text = "Formato non valido (HH:MM)"; return; }
+        if (_s.Times.Count >= 10) { ErrorText.Text = "Massimo 10 orari"; return; }
+        var str = t.ToString("HH:mm");
+        if (!_s.Times.Contains(str)) { _s.Times.Add(str); _s.Save(); }
+        NewTime.Text = ""; RefreshList();
+    }
+
+    void Start()
+    {
+        ErrorText.Text = "";
+        if (TimesList.SelectedItem is not string sel) { ErrorText.Text = "Seleziona un orario"; return; }
+        var t = TimeOnly.ParseExact(sel, "HH:mm", CultureInfo.InvariantCulture);
+        var target = DateTime.Today.Add(t.ToTimeSpan());
+        if (target <= DateTime.Now) target = target.AddDays(1);
+        _target = target; _warned = false;
+        ShowTarget();
+        StartBtn.IsEnabled = false; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = true;
+        _timer.Start(); Tick();
+    }
+
+    void ShowTarget()
+    {
+        TargetLabel.Text = _target!.Value.Date == DateTime.Today ? "Spegnimento alle" : "Spegnimento domani alle";
+        TargetText.Text = $"{_target:HH:mm}";
+    }
+
+    void Shift(int hours)
+    {
+        if (_target is null) return;
+        var t = _target.Value.AddHours(hours);
+        if (t <= DateTime.Now.AddMinutes(1)) { ErrorText.Text = "Orario troppo vicino"; return; }
+        ErrorText.Text = ""; _target = t;
+        _warned = t - DateTime.Now <= TimeSpan.FromMinutes(_s.WarningMinutes) && _warned;
+        ShowTarget(); Tick();
+    }
+
+    void Stop()
+    {
+        _timer.Stop(); _target = null;
+        TargetText.Text = "--:--"; TargetLabel.Text = "Nessuno spegnimento attivo"; CountdownText.Text = "--:--:--";
+        StartBtn.IsEnabled = true; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = false;
+    }
+
+    void Tick()
+    {
+        if (_target is null) return;
+        var left = _target.Value - DateTime.Now;
+        if (left <= TimeSpan.Zero) { Stop(); Shutdown.Execute(); return; }
+        CountdownText.Text = $"{(int)left.TotalHours:00}:{left.Minutes:00}:{left.Seconds:00}";
+        if (!_warned && left <= TimeSpan.FromMinutes(_s.WarningMinutes))
+        { _warned = true; ShowWarning(); }
+    }
+
+    void ShowWarning()
+    {
+        var w = new Window { Title = "Avviso spegnimento", Width = 480, Height = 200, FontSize = 20, Topmost = true,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var ok = new Button { Content = "OK", HorizontalAlignment = HorizontalAlignment.Center };
+        var cancel = new Button { Content = "Annulla spegnimento", HorizontalAlignment = HorizontalAlignment.Center };
+        ok.Click += (_, _) => w.Close();
+        cancel.Click += (_, _) => { Stop(); w.Close(); };
+        w.Content = new StackPanel { Margin = new(16), Spacing = 10, Children = {
+            new TextBlock { Text = $"Il PC si spegnerà alle {_target:HH:mm} (tra circa {_s.WarningMinutes} minuti).", TextWrapping = Avalonia.Media.TextWrapping.Wrap },
+            new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Center, Children = { ok, cancel } } } };
+        Activate();
+        w.Show(this);
+    }
+}
