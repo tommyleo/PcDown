@@ -7,13 +7,16 @@
     <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#42A5F5"/>
     <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#1565C0"/>
     <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#3A5470"/>
-    <SolidColorBrush x:Key="ButtonForeground" Color="White"/>
-    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
-    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="Black"/>
+    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="Black"/>
+    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="Black"/>
     <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#3D6FA3"/>
     <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#1E88E5"/>
     <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#42A5F5"/>
     <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPressed" Color="#1565C0"/>
+    <SolidColorBrush x:Key="ListBoxItemForegroundSelected" Color="Black"/>
+    <SolidColorBrush x:Key="ListBoxItemForegroundSelectedPointerOver" Color="Black"/>
+    <SolidColorBrush x:Key="ListBoxItemForegroundSelectedPressed" Color="Black"/>
   </Window.Resources>
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
