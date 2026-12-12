@@ -50,7 +50,7 @@
     <SolidColorBrush x:Key="ListBoxItemForegroundSelectedPressed" Color="Black"/>
   </Window.Resources>
   <StackPanel Margin="28" Spacing="16">
-    <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
+    <TextBlock Text="Orari salvati" FontWeight="Bold" FontSize="24"/>
     <UniformGrid x:Name="TimesGrid" Rows="2" Columns="5"/>
     <StackPanel Orientation="Horizontal" Spacing="10">
       <TextBox x:Name="NewTime" Width="130" Watermark="HH:MM"/>
