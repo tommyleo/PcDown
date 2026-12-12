@@ -83,6 +83,6 @@
       </StackPanel>
     </Grid>
     <TextBlock x:Name="ErrorText" Foreground="Red"/>
-    <TextBlock x:Name="VersionText" FontSize="12" Foreground="Gray" HorizontalAlignment="Right"/>
+    <TextBlock x:Name="VersionText" FontSize="12" Foreground="White" HorizontalAlignment="Right"/>
   </StackPanel>
 </Window>
