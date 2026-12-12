@@ -15,7 +15,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        VersionText.Text = $"Release {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)}";
+        Title += $" - Release {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)}";
         RefreshList();
         WarnMin.Value = _s.WarningMinutes;
         WarnMin.ValueChanged += (_, _) => { _s.WarningMinutes = (int)(WarnMin.Value ?? 10); _s.Save(); };

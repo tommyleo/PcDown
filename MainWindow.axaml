@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="800" MinWidth="560" MinHeight="740" FontSize="20">
+        Width="640" Height="770" MinWidth="560" MinHeight="710" FontSize="20">
   <Window.Styles>
     <Style Selector="Button">
       <Setter Property="FontWeight" Value="Bold"/>
@@ -49,7 +49,6 @@
     <SolidColorBrush x:Key="ListBoxItemForegroundSelectedPointerOver" Color="Black"/>
     <SolidColorBrush x:Key="ListBoxItemForegroundSelectedPressed" Color="Black"/>
   </Window.Resources>
-  <Panel>
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati" FontWeight="Bold" FontSize="24"/>
     <UniformGrid x:Name="TimesGrid" Rows="2" Columns="5"/>
@@ -85,7 +84,4 @@
     </Grid>
     <TextBlock x:Name="ErrorText" Foreground="Red"/>
   </StackPanel>
-  <TextBlock x:Name="VersionText" FontSize="12" Foreground="White"
-             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,6"/>
-  </Panel>
 </Window>
