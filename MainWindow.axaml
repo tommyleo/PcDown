@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="880" MinWidth="560" MinHeight="820" FontSize="20">
+        Width="640" Height="770" MinWidth="560" MinHeight="710" FontSize="20">
   <Window.Styles>
     <Style Selector="Button">
       <Setter Property="FontWeight" Value="Bold"/>
@@ -20,6 +20,17 @@
     </Style>
     <Style Selector="ListBoxItem:selected">
       <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    <Style Selector="Button.slot">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="Height" Value="64"/>
+      <Setter Property="Margin" Value="4"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.slot.sel /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Gold"/>
     </Style>
   </Window.Styles>
   <Window.Resources>
@@ -40,7 +51,7 @@
   </Window.Resources>
   <StackPanel Margin="28" Spacing="16">
     <TextBlock Text="Orari salvati (max 10)" FontWeight="Bold" FontSize="24"/>
-    <ListBox x:Name="TimesList" Height="260" Background="#1A1A1A" FontSize="22"/>
+    <UniformGrid x:Name="TimesGrid" Rows="2" Columns="5"/>
     <StackPanel Orientation="Horizontal" Spacing="10">
       <TextBox x:Name="NewTime" Width="130" Watermark="HH:MM"/>
       <Button x:Name="AddBtn" Content="Aggiungi" Padding="16,8"/>

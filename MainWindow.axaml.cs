@@ -10,20 +10,16 @@ public partial class MainWindow : Window
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     DateTime? _target;
     bool _warned;
+    string? _sel;
 
     public MainWindow()
     {
         InitializeComponent();
-        TimesList.SelectionChanged += (_, _) =>
-        {
-            if (TimesList.SelectedItem is string t && t != _s.LastSelected) { _s.LastSelected = t; _s.Save(); }
-            UpdateStartBtn();
-        };
         RefreshList();
         WarnMin.Value = _s.WarningMinutes;
         WarnMin.ValueChanged += (_, _) => { _s.WarningMinutes = (int)(WarnMin.Value ?? 10); _s.Save(); };
         AddBtn.Click += (_, _) => AddTime();
-        RemoveBtn.Click += (_, _) => { if (TimesList.SelectedItem is string t) { _s.Times.Remove(t); _s.Save(); RefreshList(); } };
+        RemoveBtn.Click += (_, _) => { if (_sel is string t) { _s.Times.Remove(t); _s.Save(); RefreshList(); } };
         StartBtn.Click += (_, _) => Start();
         StopBtn.Click += (_, _) => Stop();
         _timer.Tick += (_, _) => Tick();
@@ -38,12 +34,25 @@ public partial class MainWindow : Window
 
     void RefreshList()
     {
-        TimesList.ItemsSource = _s.Times.OrderBy(t => t).ToList();
-        TimesList.SelectedItem = _s.LastSelected is { } l && _s.Times.Contains(l) ? l : null;
+        _sel = _s.LastSelected is { } l && _s.Times.Contains(l) ? l : null;
+        TimesGrid.Children.Clear();
+        var times = _s.Times.OrderBy(t => t).ToList();
+        for (int i = 0; i < 10; i++)
+        {
+            var b = new Button { Content = i < times.Count ? times[i] : "--:--", IsEnabled = i < times.Count };
+            b.Classes.Add("slot");
+            if (i < times.Count)
+            {
+                var t = times[i];
+                if (t == _sel) b.Classes.Add("sel");
+                b.Click += (_, _) => { _s.LastSelected = t; _s.Save(); RefreshList(); };
+            }
+            TimesGrid.Children.Add(b);
+        }
         UpdateStartBtn();
     }
 
-    void UpdateStartBtn() => StartBtn.IsEnabled = _target is null && TimesList.SelectedItem is string;
+    void UpdateStartBtn() => StartBtn.IsEnabled = _target is null && _sel is string;
 
     void AddTime()
     {
@@ -59,7 +68,7 @@ public partial class MainWindow : Window
     void Start()
     {
         ErrorText.Text = "";
-        if (TimesList.SelectedItem is not string sel) { ErrorText.Text = "Seleziona un orario"; return; }
+        if (_sel is not string sel) { ErrorText.Text = "Seleziona un orario"; return; }
         var t = TimeOnly.ParseExact(sel, "HH:mm", CultureInfo.InvariantCulture);
         var target = DateTime.Today.Add(t.ToTimeSpan());
         if (target <= DateTime.Now) target = target.AddDays(1);
