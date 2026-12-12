@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="770" MinWidth="560" MinHeight="710" FontSize="20">
+        Width="640" Height="800" MinWidth="560" MinHeight="740" FontSize="20">
   <Window.Styles>
     <Style Selector="Button">
       <Setter Property="FontWeight" Value="Bold"/>
@@ -83,5 +83,6 @@
       </StackPanel>
     </Grid>
     <TextBlock x:Name="ErrorText" Foreground="Red"/>
+    <TextBlock x:Name="VersionText" FontSize="12" Foreground="Gray" HorizontalAlignment="Right"/>
   </StackPanel>
 </Window>
