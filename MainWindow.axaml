@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="PcDown.MainWindow" Title="PcDown - Spegnimento programmato"
-        Width="640" Height="770" MinWidth="560" MinHeight="710" FontSize="20">
+        WindowStartupLocation="CenterScreen" Width="640" Height="770" MinWidth="560" MinHeight="710" FontSize="20">
   <Window.Styles>
     <Style Selector="Button">
       <Setter Property="FontWeight" Value="Bold"/>
