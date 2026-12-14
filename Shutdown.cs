@@ -7,7 +7,7 @@ public static class Shutdown
     {
         if (Environment.GetEnvironmentVariable("PCDOWN_DRYRUN") == "1") return;
         if (OperatingSystem.IsWindows())
-            Process.Start(new ProcessStartInfo("shutdown", "/s /t 0") { UseShellExecute = false, CreateNoWindow = true });
+            Process.Start(new ProcessStartInfo("shutdown", "/s /f /t 0") { UseShellExecute = false, CreateNoWindow = true });
         else
             Process.Start(new ProcessStartInfo("systemctl", "poweroff") { UseShellExecute = false });
     }

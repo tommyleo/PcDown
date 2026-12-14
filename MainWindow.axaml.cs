@@ -11,6 +11,7 @@ public partial class MainWindow : Window
     DateTime? _target;
     bool _warned;
     string? _sel;
+    Window? _warnWin;
 
     public MainWindow()
     {
@@ -106,7 +107,7 @@ public partial class MainWindow : Window
     {
         if (_target is null) return;
         var left = _target.Value - DateTime.Now;
-        if (left <= TimeSpan.Zero) { Stop(); Shutdown.Execute(); return; }
+        if (left <= TimeSpan.Zero) { _warnWin?.Close(); Stop(); Shutdown.Execute(); return; }
         CountdownText.Text = $"{(int)left.TotalHours:00}:{left.Minutes:00}:{left.Seconds:00}";
         if (!_warned && left <= TimeSpan.FromMinutes(_s.WarningMinutes))
         { _warned = true; ShowWarning(); }
@@ -125,6 +126,8 @@ public partial class MainWindow : Window
             new TextBlock { Text = $"Il PC si spegnerà alle {_target:HH:mm}", FontSize = 72, FontWeight = FontWeight.Bold, Foreground = Brushes.DeepSkyBlue, HorizontalAlignment = HorizontalAlignment.Center },
             new TextBlock { Text = $"tra circa {_s.WarningMinutes} minuti. Salva il tuo lavoro.", Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center },
             new StackPanel { Orientation = Orientation.Horizontal, Spacing = 20, HorizontalAlignment = HorizontalAlignment.Center, Children = { ok, cancel } } } };
+        w.Closed += (_, _) => _warnWin = null;
+        _warnWin = w;
         Bell.Play();
         w.ShowDialog(this);
     }
