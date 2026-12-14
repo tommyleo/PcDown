@@ -77,7 +77,7 @@ public partial class MainWindow : Window
         _target = target; _warned = false;
         ShowTarget();
         StartBtn.IsEnabled = false; StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = true;
-        _timer.Start(); Tick();
+        _timer.Start(); KeepAwake.On(); Tick();
     }
 
     void ShowTarget()
@@ -98,7 +98,7 @@ public partial class MainWindow : Window
 
     void Stop()
     {
-        _timer.Stop(); _target = null;
+        _timer.Stop(); KeepAwake.Off(); _target = null;
         TargetText.Text = "--:--"; TargetLabel.Text = "Nessuno spegnimento attivo"; CountdownText.Text = "--:--:--";
         UpdateStartBtn(); StopBtn.IsEnabled = PlusBtn.IsEnabled = MinusBtn.IsEnabled = PlusMinBtn.IsEnabled = MinusMinBtn.IsEnabled = false;
     }
